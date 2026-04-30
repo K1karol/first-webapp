@@ -8,6 +8,11 @@ import { Component } from "@angular/core";
         p{
             color: grey;
         }
+
+        .online{
+            color: white;
+        
+        }
         
         `]
 })
@@ -15,6 +20,10 @@ import { Component } from "@angular/core";
 export class ServerComponent{
     serverId: number = 10;
     serverStatus: string = 'offline';
+
+    constructor(){
+        this.serverStatus = Math.random() >0.5 ? 'online' : 'offline';
+    }
 
      getServerStatus (){
         return this.serverStatus;

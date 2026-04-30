@@ -1,17 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { ServerComponent } from '../server/server.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-servers',
-  imports: [ServerComponent, FormsModule],
+  standalone: true,
+  imports: [ServerComponent, FormsModule, CommonModule],
   templateUrl: './servers.html',
   styleUrl: './servers.scss',
 })
 export class Servers {
   allowNewServer = signal(false);
   serverCreationStatus = signal('No server created!');
-  serverName = signal('');
+  serverName = signal('TestServer');
+  serverCreated = signal(false);
+  servers = ['Testserver', 'Testserver2'];
 
   constructor(){
     setTimeout(() => {
@@ -20,10 +24,16 @@ export class Servers {
   }
 
   onCreateServer(){
-    this.serverCreationStatus.set('Server has been created!');
+    this.serverCreated.set(true);
+    this.servers.push(this.serverName());
+    // this.serverCreationStatus.set('Server has been created! Name is '+this.serverName());
+    alert('Server has been created! Name is '+this.serverName());
     setTimeout(() => {
-      this.serverCreationStatus.set("No server created!");
+      // this.serverCreationStatus.set("No server created!");
+      this.serverCreated.set(false);
     }, 3000);
+
+
   }
 
   onUpdateServerName(event: any) {

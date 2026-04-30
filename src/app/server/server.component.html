@@ -1,1 +1,13 @@
-<p>Server with ID: {{serverId}} is {{getServerStatus()}}</p>
+<p [style]="{
+    backgroundColor: serverStatus === 'online' ? 'lightgreen' : 'red'
+
+
+}"
+
+[class]="{
+    online: serverStatus === 'online'
+}"
+
+
+
+>Server with ID: {{serverId}} is {{getServerStatus()}}</p>
